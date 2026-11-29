@@ -1063,14 +1063,12 @@ button:hover {
     transition: background 0.15s ease, color 0.15s ease;
 }
 
-/* Al pasar por cualquier parte de la tarjeta, el botón se pone morado como el seleccionado */
 .card:hover .boton-tarjeta,
 .card:focus-within .boton-tarjeta {
     background: #4f3ade;
     color: #ffffff;
 }
 
-/* Manita en todos los botones y sin que se seleccione el texto al hacer clic */
 .card,
 .menu li,
 .selector-materias button,
@@ -1081,11 +1079,10 @@ button:hover {
     user-select: none;
 }
 
-/* Hover del menú lateral, en el mismo tono morado */
 .menu li:not(.active):hover {
     background: rgba(79, 58, 222, 0.35);
 }
-/* Tarjeta seleccionada completa (como el botón "activo" de Tareas) no le muevas prro */
+
 .card.activo {
     outline: 4px solid #4f3ade;
     outline-offset: 3px;
@@ -1100,7 +1097,7 @@ button:hover {
 .menu li:active{
     background: #4946df;
 } 
-/*para el menu si es que sirve que se quede*/
+
 .menu li {
     cursor: pointer;
     user-select: none;
@@ -1164,4 +1161,247 @@ button:hover {
 @keyframes entrar-motivacion {
     from { opacity: 0; transform: translateX(30px); }
     to   { opacity: 1; transform: translateX(0); }
+}
+video, iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    .container,
+    .contenedor-galeria,
+    .contenedor-dibujo {
+        flex-direction: column;
+    }
+
+    .container > .sidebar,
+    .contenedor-galeria > .sidebar,
+    .contenedor-dibujo > .sidebar {
+        width: 100%;
+        min-height: 0;
+        padding: 10px 12px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .sidebar .logo {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .sidebar .logo-icon {
+        font-size: 20px;
+    }
+
+    .sidebar .menu {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .sidebar .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar .menu li {
+        flex: 0 0 auto;
+        position: relative;
+        margin: 0;
+        padding: 10px 14px;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar .menu li a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .main,
+    .contenido,
+    .contenido-principal,
+    .contenido-calificaciones {
+        min-width: 0;
+    }
+
+    .main {
+        padding: 20px 16px;
+    }
+
+    .contenido-principal,
+    .contenido-calificaciones,
+    .tareas {
+        padding: 16px;
+    }
+
+    .materia-header {
+        padding: 16px;
+    }
+
+    .contenido > section {
+        padding: 16px !important;
+    }
+
+    .contenedor-galeria .galeria,
+    .contenedor-dibujo .dibujo {
+        padding: 16px;
+    }
+
+    .sub-menu {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .sub-menu button {
+        padding: 10px 6px;
+        margin: 8px 0;
+    }
+
+    .seccion-materia .tarea > div {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .archivo-tarea {
+        max-width: 100%;
+    }
+
+    .filtros {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 12px 16px;
+    }
+
+    .hero {
+        margin: 24px auto;
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .hero img {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+    }
+
+    .cards-section {
+        margin: 30px auto;
+        padding: 12px;
+    }
+
+    .cards-section h2 {
+        font-size: 26px;
+    }
+
+    .cards-section .contenido-seccion {
+        padding: 14px;
+    }
+
+    .card {
+        min-height: 0;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .card-content {
+        min-width: 0;
+    }
+
+    .card h1 {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    .card-icon {
+        flex-shrink: 0;
+    }
+
+    .card-icon img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .about {
+        margin: 40px 12px;
+        padding: 24px 20px;
+        gap: 24px;
+    }
+
+    .about h2 {
+        font-size: 26px;
+    }
+
+    .about img {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+    }
+
+    .footer {
+        padding: 20px 14px;
+    }
+
+    .footer video {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    .contador-visitas {
+        width: auto;
+        max-width: 280px;
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    .motivacion {
+        top: auto;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .card-icon img {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+@media (max-width: 750px) {
+    .portal .campo input {
+        font-size: 16px;
+    }
+
+    .contenedor-galeria .galeria .subir input[type="text"],
+    .contenedor-galeria .galeria .subir input[type="file"] {
+        font-size: 16px;
+    }
 }
