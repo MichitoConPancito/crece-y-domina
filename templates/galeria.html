@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/motivacion.js" defer></script>
+    <title>Galería · Crece y Domina</title>
+
+    <style>
+        body { margin: 0; background: #f4f6ff !important; }
+        body::before { display: none; }
+
+        .contenedor-galeria { display: flex; align-items: stretch; min-height: 100vh; }
+        .contenedor-galeria .sidebar { flex-shrink: 0; }
+
+        .galeria { flex: 1; min-width: 0; padding: 24px 28px; background: #f4f6ff; color: #1e1b4b; }
+        .galeria h1 { font-size: 28px; margin-bottom: 4px; }
+        .galeria .subtitulo { font-weight: bold; margin-bottom: 18px; }
+
+        .subir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid #c9ccdf; border-radius: 12px; padding: 16px; margin-bottom: 8px; }
+        .subir input[type="text"] { flex: 1; min-width: 140px; width: auto; padding: 9px 12px; border: 1px solid #c9ccdf; border-radius: 8px; font-size: 14px; }
+        .subir input[type="file"] { max-width: 100%; font-size: 14px; }
+        #mensaje { min-height: 22px; margin-bottom: 14px; font-weight: bold; }
+        #mensaje.error { color: #dc2626; }
+        #mensaje.ok { color: #059669; }
+
+        .galeria button { width: auto; margin: 0; padding: 9px 16px; background: #fff; color: #222; border: 1px solid #c9ccdf; border-radius: 8px; font-size: 15px; cursor: pointer; }
+        .galeria button:hover { transform: none; box-shadow: none; background: #e8eaff; color: #222; }
+        .galeria button.activo, .galeria .principal { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+        .galeria button.activo:hover, .galeria .principal:hover { background: #4338ca; color: #fff; }
+
+        .filtros { display: flex; gap: 8px; margin-bottom: 16px; }
+
+        .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+        .foto { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); cursor: pointer; transition: transform .15s; }
+        .foto:hover { transform: translateY(-3px); }
+        .foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+        .foto .info { padding: 10px 12px; }
+        .foto h3 { font-size: 15px; margin-bottom: 4px; }
+        .foto p { font-size: 12px; color: #64748b; }
+        #vacio { display: none; padding: 30px; text-align: center; color: #64748b; }
+
+        .visor { position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; background: rgba(0,0,0,.82); }
+        .visor.abierto { display: flex; }
+        .visor img { max-width: 95%; max-height: 78vh; border-radius: 8px; background: #fff; }
+        .visor p { color: #fff; text-align: center; }
+
+        @media (max-width: 700px) {
+            .contenedor-galeria { flex-direction: column; }
+            .galeria { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-galeria">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Crece Y Domina</span>
+            </div>
+
+            <ul class="menu">
+                <li><a href="index.html"> Inicio</a> 🏠 &nbsp;</li>
+                <li><a href="materias.html">Materias </a> 📚 &nbsp;</li>
+                <li><a href="calificaciones.html">Calificaciones </a> 📊 &nbsp;</li>
+                <li><a href="tareas.html">Tareas </a> 📝 &nbsp;</li>
+                <li><a href="perfil.html">Perfil </a> 👤 &nbsp;</li>
+                <li><a href="dibujo.html">Dibujo </a> 🎨 &nbsp;</li>
+                <li class="active"><a href="galeria.html">Galería </a> 🖼️ &nbsp;</li>
+
+                <li>
+                   <a href="/logout">Cerrar sesión </a>
+                   🚪 &nbsp;
+                </li>
+            </ul>
+
+        </aside>
+
+        <main class="galeria">
+
+            <h1>🖼️ Galería</h1>
+            <p class="subtitulo">Aquí están los dibujos e imágenes de todos.</p>
+
+            <div class="subir">
+                <input type="text" id="autor" placeholder="Tu nombre" maxlength="40">
+                <input type="text" id="titulo" placeholder="Título (opcional)" maxlength="60">
+                <input type="file" id="archivo" accept="image/png,image/jpeg,image/gif,image/webp,jpg">
+                <button class="principal" id="enviar">⬆️ Subir imagen</button>
+            </div>
+            <p id="mensaje"></p>
+
+            <div class="filtros">
+                <button class="activo" data-filtro="todos">Todos</button>
+                <button data-filtro="dibujo">🎨 Dibujos</button>
+                <button data-filtro="imagen">📷 Imágenes</button>
+            </div>
+
+            <div class="rejilla" id="rejilla"></div>
+            <p id="vacio">Todavía no hay nada aquí. ¡Sé el primero en subir algo!</p>
+
+        </main>
+
+    </div>
+
+    <div class="visor" id="visor">
+        <img id="visor-img" alt="">
+        <p id="visor-texto"></p>
+    </div>
+
+    <script>
+        const rejilla = document.getElementById("rejilla");
+        const vacio = document.getElementById("vacio");
+        const mensaje = document.getElementById("mensaje");
+        const visor = document.getElementById("visor");
+        const campoAutor = document.getElementById("autor");
+
+        let fotos = [];
+        let filtro = "todos";
+
+        // Recordar el nombre del alumno (si el navegador lo permite)
+        try { campoAutor.value = localStorage.getItem("autorGaleria") || ""; } catch (e) {}
+
+        function avisar(texto, tipo) {
+            mensaje.textContent = texto;
+            mensaje.className = tipo || "";
+        }
+
+        function pintar() {
+            rejilla.replaceChildren();
+            const lista = fotos.filter(f => filtro === "todos" || f.tipo === filtro);
+            vacio.style.display = lista.length ? "none" : "block";
+
+            lista.forEach(f => {
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "foto";
+
+                const img = document.createElement("img");
+                img.src = "/static/galeria/" + f.archivo;
+                img.alt = f.titulo || "Imagen de " + f.autor;
+                img.loading = "lazy";
+
+                const info = document.createElement("div");
+                info.className = "info";
+                const titulo = document.createElement("h3");
+                titulo.textContent = f.titulo || (f.tipo === "dibujo" ? "Dibujo" : "Imagen");
+                const datos = document.createElement("p");
+                datos.textContent = f.autor + " · " + f.fecha;
+
+                info.append(titulo, datos);
+                tarjeta.append(img, info);
+                tarjeta.addEventListener("click", () => abrir(f));
+                rejilla.appendChild(tarjeta);
+            });
+        }
+
+        async function cargar() {
+            try {
+                const r = await fetch("/api/galeria");
+                if (!r.ok) throw new Error();
+                fotos = await r.json();
+                pintar();
+            } catch (e) {
+                avisar("No se pudo cargar la galería. ¿Está corriendo el servidor Flask?", "error");
+            }
+        }
+
+        function abrir(f) {
+            document.getElementById("visor-img").src = "/static/galeria/" + f.archivo;
+            document.getElementById("visor-texto").textContent =
+                (f.titulo ? f.titulo + " — " : "") + f.autor + " · " + f.fecha;
+            visor.classList.add("abierto");
+        }
+        visor.addEventListener("click", () => visor.classList.remove("abierto"));
+        document.addEventListener("keydown", e => { if (e.key === "Escape") visor.classList.remove("abierto"); });
+
+        // Filtros
+        document.querySelectorAll(".filtros button").forEach(boton => {
+            boton.addEventListener("click", () => {
+                filtro = boton.dataset.filtro;
+                document.querySelectorAll(".filtros button").forEach(b => b.classList.toggle("activo", b === boton));
+                pintar();
+            });
+        });
+
+        // Subir imagen
+        document.getElementById("enviar").addEventListener("click", async () => {
+            const archivo = document.getElementById("archivo").files[0];
+            const autor = campoAutor.value.trim();
+
+            if (!autor) return avisar("Escribe tu nombre.", "error");
+            if (!archivo) return avisar("Elige una imagen.", "error");
+
+            const datos = new FormData();
+            datos.append("imagen", archivo);
+            datos.append("autor", autor);
+            datos.append("titulo", document.getElementById("titulo").value.trim());
+            datos.append("tipo", "imagen");
+
+            avisar("Subiendo...");
+            try {
+                const r = await fetch("/api/galeria", { method: "POST", body: datos });
+                const respuesta = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(respuesta.error || "No se pudo subir la imagen.");
+
+                try { localStorage.setItem("autorGaleria", autor); } catch (e) {}
+                document.getElementById("archivo").value = "";
+                document.getElementById("titulo").value = "";
+                avisar("¡Listo! Tu imagen ya está en la galería. 🎉", "ok");
+                cargar();
+            } catch (e) {
+                avisar(e.message, "error");
+            }
+        });
+
+        cargar();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Crece Y Domina</title>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <nav class="navbar">
+            <div class="logo">
+                Crece y Domina
+            </div>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <img class="logo-index" src="../static/axolot.jpeg" alt="Ajolote de Crece Y Domina">
+
+            <div class="hero-text">
+                <h1>Crece y Domina</h1>
+
+                <p>
+                    Un sitio web donde el alumno puede mejorar sus
+                    habilidades académicas conforme avanza en sus estudios.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="cards-section">
+
+            <h2>Mi progreso académico</h2>
+
+            <p class="section-description">
+                Consulta tus materias, actividades y calificaciones.
+            </p>
+
+            <div class="contenido-seccion">
+
+                <div class="cards">
+
+                    <div class="card card-blue">
+                        <div class="card-content">
+                            <a class="boton-targeta" href="materias.html"><h1>Materias a cursar</h1></a>
+                        </div>
+                        <div class="card-icon">
+                            <img src="../static/Ajolote kawaii cargando libros.png"
+                                 alt="Ajolote con libros">
+                        </div>
+                    </div>
+
+
+                    <div class="card card-green">
+                        <div class="card-content">
+                            <a class="boton-targeta" href="perfil.html"><h1>Mi perfil</h1></a>
+                        </div>
+                        <div class="card-icon">
+                            <img src="../static/Calendario submarino con ajolote rosa.png"
+                                 alt="Ajolote en calendario">
+                        </div>
+                    </div>
+
+
+                    <div class="card card-red">
+                        <div class="card-content">
+                            <a class="boton-targeta" href="tareas.html"><h1>Tareas</h1></a>
+                        </div>
+                        <div class="card-icon">
+                            <img src="../static/Ajolote rosa haciendo tarea.png"
+                                 alt="Ajolote haciendo tarea">
+                        </div>
+                    </div>
+
+
+                    <div class="card card-yellow">
+                        <div class="card-content">
+                            <a class="boton-targeta" href="calificaciones.html"><h1>Calificaciones</h1></a>
+                        </div>
+                        <div class="card-icon">
+                            <img src="../static/¡Diez en Matemáticas!.png"
+                                 alt="Ajolote con calificación">
+                        </div>
+                    </div>
+
+                    <div class="card card-blue">
+                        <div class="card-content">
+                            <a class="boton-targeta" href="dibujo.html"><h1>Mi hoja para dibujar</h1></a>
+                        </div>
+                        <div class="card-icon">
+                            <img src="../static/ajolotitos.png" alt="Hoja para dibujar">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="about">
+
+            <div class="about-text">
+
+                <h2>Sobre Crece y Domina</h2>
+
+                <p>
+                    Crece y Domina es un espacio pensado para ayudar
+                    a los estudiantes a organizar sus actividades,
+                    materias y progreso académico.
+                </p>
+
+            </div>
+
+            <img src="../static/axolot.jpeg"
+                 alt="Ajolote estudiando">
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <br>
+        Crece y Domina · Aprende, organiza y mejora.
+        <br><br>
+        Hecho por el equipo Kat 🤟
+        <br><br>
+
+        <video width="300" controls>
+            <source src="../static/video.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+        </video>
+
+        <div class="contador-visitas">
+            <p>Visitas a la página: <strong>{{ total_visitas }}</strong></p>
+        </div>
+
+    </footer>
+
+        <script>
+
+        function mostrarMotivacion() {
+            const frases = [
+                "Cree en ti, sigue adelante y nunca dejes de aprender.",
+                "Cada tarea terminada es un paso más cerca de tu meta.",
+                "No tienes que ser perfecto, solo constante.",
+                "Hoy es un buen día para aprender algo nuevo."
+            ];
+
+            const frase = frases[Math.floor(Math.random() * frases.length)];
+
+            const aviso = document.createElement("div");
+            aviso.className = "motivacion";
+            aviso.innerHTML = `
+                <h3>🌟 ¡Tú puedes lograrlo!</h3>
+                <p>${frase}</p>
+            `;
+
+            document.body.appendChild(aviso);
+
+            setTimeout(() => aviso.classList.add("saliendo"), 4600);
+            setTimeout(() => aviso.remove(), 5000);
+        }
+
+        window.addEventListener("load", mostrarMotivacion);
+
+        const tarjetas = document.querySelectorAll(".cards .card");
+
+        tarjetas.forEach(tarjeta => {
+            tarjeta.addEventListener("click", evento => {
+                if (evento.ctrlKey || evento.shiftKey || evento.metaKey) return;
+
+                const enlace = tarjeta.querySelector("a");
+                if (!enlace) return;
+                evento.preventDefault();
+
+                tarjetas.forEach(t => t.classList.toggle("activo", t === tarjeta));
+
+                setTimeout(() => {
+                    window.location.href = enlace.getAttribute("href");
+                }, 250);
+            });
+        }); 
+    </script>
+
+</body>
+</html>

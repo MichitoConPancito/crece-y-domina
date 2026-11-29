@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Iniciar sesión - Crece y Domina</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef1ff 0%, #f4f6ff 50%, #e4e9ff 100%) !important;
+            background-image: none !important;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 36px 30px;
+            box-shadow: 0 10px 30px rgba(70, 90, 200, 0.15);
+            text-align: center;
+        }
+
+        .login-card h1 {
+            margin: 0 0 6px;
+            font-size: 1.7rem;
+            color: #3b4cca;
+        }
+
+        .login-sub {
+            margin: 0 0 24px;
+            color: #7a82a8;
+            font-size: 0.95rem;
+        }
+
+        .login-error {
+            background: #ffe8e8;
+            color: #c0392b;
+            border: 1px solid #f5b7b1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin: 0 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .login-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .login-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 2px solid #dfe3f7;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .login-card input:focus {
+            border-color: #3b4cca;
+            box-shadow: 0 0 0 4px rgba(59, 76, 202, 0.12);
+        }
+
+        .login-card button {
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #3b4cca;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .login-card button:hover { background: #2e3cae; }
+        .login-card button:active { transform: scale(0.98); }
+
+        .login-card p.login-foot {
+            margin: 22px 0 0;
+            color: #7a82a8;
+            font-size: 0.92rem;
+        }
+
+        .login-card a {
+            color: #3b4cca;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-card a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Crece y Domina</h1>
+        <p class="login-sub">Inicia sesión para continuar</p>
+
+        {% if error %}<p class="login-error">{{ error }}</p>{% endif %}
+
+        <form method="POST" action="/login">
+            <input name="Id" placeholder="Número de control" required>
+            <input name="password" type="password" placeholder="Contraseña" required>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p class="login-foot">¿No tienes cuenta? <a href="/registro">Regístrate</a></p>
+    </div>
+</body>
+</html>

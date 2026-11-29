@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/menu.js"></script>
+    <script src="../static/motivacion.js" defer></script>
+    <title>Mis Tareas - Crece Y Domina</title>
+</head>
+<body>
+    <div class="container">
+
+        <aside class="sidebar">     
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Crece y Domina</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="index.html"> Inicio</a>
+                    🏠 &nbsp;
+                </li>
+
+                <li>
+                    <a href="materias.html">Materias </a>
+                    📚 &nbsp; 
+                </li>
+      
+                <li>
+                    <a href="calificaciones.html">Calificaciones </a>
+                    📊 &nbsp;
+                </li>
+                    
+                <li class="active">
+                    <a href="tareas.html">Tareas </a>
+                    📝 &nbsp; 
+                </li>
+                   
+                <li>
+                    <a href="perfil.html">Perfil </a>
+                    👤 &nbsp; 
+                </li>
+
+                <li>
+                   <a href="dibujo.html">Dibujo </a>
+                   🎨 &nbsp; 
+                </li>
+
+                <li>
+                   <a href="galeria.html">Galería </a>
+                   🖼️ &nbsp;
+                </li>
+
+                <li>
+                   <a href="/logout">Cerrar sesión </a>
+                   🚪 &nbsp;
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <main class="contenido">
+            <header class="materia-header">
+                <h1>Mis Tareas</h1>
+                <p>Selecciona una materia para consultar su temario, tareas y recursos.</p>
+            </header>
+
+             <section style="padding: 24px 30px;">
+                <div class="selector-materias" aria-label="Seleccionar materia">
+                    <button class="activo" type="button" data-materia="quimica">Química</button>
+                    <button type="button" data-materia="matematicas">Matemáticas</button>
+                    <button type="button" data-materia="humanidades">Humanidades</button>
+                    <button type="button" data-materia="lengua">Lengua y Comunicación</button>
+                </div>
+
+                <div id="quimica" class="seccion-materia activa">
+                    <h2>Química</h2>
+                    <div class="sub-menu">
+                        <button class="activo" type="button" data-seccion="temario">Temario</button>
+                        <button type="button" data-seccion="tareas">Tareas</button>
+                        <button type="button" data-seccion="recursos">Recursos</button>
+                    </div>
+                    <div class="panel-seccion" data-panel="temario">
+                        <div class="contenido-seccion"><h2>Temario de Química</h2><ul><li>Hielo, agua o vapor: la hidrosfera</li><li>Cocinando el clima: la receta de la atmosfera</li><li>Cuadro comparativo: vamonos de vacaciones</li><li>Redes de poder: de la fotosintesis al depredador alfa</li><li>Diezmo energetico por que el leon simpre tiene hambre  </li></ul></div>
+                    </div>
+                    <div class="panel-seccion" data-panel="tareas" hidden>
+                        <div class="progreso-tareas"><p>Progreso: <strong id="porcentaje-quimica">0%</strong></p><div class="barra-progreso"><div class="progreso" id="barra-quimica"></div></div></div>
+                        <div class="lista-tareas" id="lista-quimica"></div>
+                        <button class="borrar-progreso" type="button" data-borrar="quimica">Desmarcar todas las tareas</button>
+                    </div>
+                    <div id="quiz-quimica" style="display:none; margin-top:20px;">
+                        <h3>Ahora responde el quiz</h3>
+                        <iframe src="https://view.genially.com/6adea998bafa8143d7e9bfb2" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="panel-seccion" data-panel="recursos" hidden>
+                        <div class="contenido-seccion"><h2>Recursos de Química</h2><ul><li>Bitacora de clase 1: sistema terrestre</li><li>bitacora de clase 2: hidrosfera</li><li>bitacora de clase 3 : atmosfera</li><li>bitacora de clase 4: bioesfera,ecosistema </li></ul></div>
+                    </div>
+                    <div class="contenido-seccion">
+                        <h3>📊 informacion complementaria de recursos</h3>
+                        <iframe src="https://view.genially.com/6adfc369e75e8e7798fe0881" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div id="presentacion-quimica" style="display:none; margin-top: 20px">
+                        <h3>Puedes usar esto para ver la informacion correspondiente al temario</h3>
+                        <iframe src="https://view.genially.com/6adfc369e75e8e7798fe0881" width="100%"
+                         height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div id="matematicas" class="seccion-materia">
+                    <h2>Matemáticas</h2>
+                    <div class="sub-menu">
+                        <button class="activo" type="button" data-seccion="temario">Temario</button>
+                        <button type="button" data-seccion="tareas">Tareas</button>
+                        <button type="button" data-seccion="recursos">Recursos</button>
+                    </div>
+                    <div class="panel-seccion" data-panel="temario">
+                        <div class="contenido-seccion"><h2>Temario de Matemáticas</h2><ul><li>Operaciones con números reales</li><li>Expresiones algebraicas</li><li>Ecuaciones de primer grado</li><li>Sistemas de ecuaciones</li><li>Funciones y gráficas</li></ul></div>
+                    </div>
+                    <div class="panel-seccion" data-panel="tareas" hidden>
+                        <div class="progreso-tareas"><p>Progreso: <strong id="porcentaje-matematicas">0%</strong></p><div class="barra-progreso"><div class="progreso" id="barra-matematicas"></div></div></div>
+                        <div class="lista-tareas" id="lista-matematicas"></div>
+                        <button class="borrar-progreso" type="button" data-borrar="matematicas">Desmarcar todas las tareas</button>
+                    </div>
+                    <div id="quiz-matematicas" style="display:none; margin-top:20px;">
+                        <h3>Ahora responde el quiz</h3>
+                        <iframe src="https://view.genially.com/6adec3cf5bd5a56d5359e3f3" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="panel-seccion" data-panel="recursos" hidden>
+                        <div class="contenido-seccion"><h2>Recursos de Matemáticas</h2><ul><li>Formulario de fórmulas</li><li>Cuaderno de ejercicios</li><li>Libro de texto de Matemáticas</li><li>Calculadora y material de clase</li></ul></div>
+                    </div>
+                    <div class="contenido-seccion">
+                        <h3>📊 informacion complementaria de recursos</h3>
+                        <iframe src="https://view.genially.com/6ae17d913857826b90b058a1" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div id="presentacion-matematicas" style="display:none; margin-top: 20px">
+                        <h3>Puedes usar esto para ver la informacion correspondiente al temario</h3>
+                        <iframe src="LINK-HUMANIDADES" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                 </div>
+                <div id="humanidades" class="seccion-materia">
+                    <h2>Humanidades</h2>
+                    <div class="sub-menu">
+                        <button class="activo" type="button" data-seccion="temario">Temario</button>
+                        <button type="button" data-seccion="tareas">Tareas</button>
+                        <button type="button" data-seccion="recursos">Recursos</button>
+                    </div>
+                    <div class="panel-seccion" data-panel="temario">
+                        <div class="contenido-seccion"><h2>Temario de Humanidades</h2><ul><li>Identidad personal y comunidad</li><li>Ética y valores</li><li>Libertad y responsabilidad</li><li>Derechos humanos</li><li>Participación social</li></ul></div>
+                    </div>
+                    <div class="panel-seccion" data-panel="tareas" hidden>
+                        <div class="progreso-tareas"><p>Progreso: <strong id="porcentaje-humanidades">0%</strong></p><div class="barra-progreso"><div class="progreso" id="barra-humanidades"></div></div></div>
+                        <div class="lista-tareas" id="lista-humanidades"></div>
+                        <button class="borrar-progreso" type="button" data-borrar="humanidades">Desmarcar todas las tareas</button>
+                    </div>              
+                    <div id="quiz-humanidades" style="display:none; margin-top:20px;">
+                        <h3>Ahora responde el quiz</h3>
+                        <iframe src="https://view.genially.com/6adec91f85a9778e9947f7ad" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="panel-seccion" data-panel="recursos" hidden>
+                        <div class="contenido-seccion"><h2>Recursos de Humanidades</h2><ul><li>Lecturas indicadas por el docente</li><li>Apuntes y materiales de clase</li><li>Textos sobre ética y derechos humanos</li><li>Guías de reflexión y análisis</li></ul></div>
+                    </div>
+                    <div class="contenido-seccion">
+                        <h3>📊 informacion complementaria de recursos</h3>
+                        <iframe src="https://view.genially.com/6ae17f5d3857826b90b0b97f" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div id="presentacion-humanidades" style="display:none; margin-top: 20px">
+                        <h3>Puedes usar esto para ver la informacion correspondiente al temario</h3>
+                        <iframe src="LINK-HUMANIDADES" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div id="lengua" class="seccion-materia">
+                    <h2>Lengua y Comunicación</h2>
+                    <div class="sub-menu">
+                        <button class="activo" type="button" data-seccion="temario">Temario</button>
+                        <button type="button" data-seccion="tareas">Tareas</button>
+                        <button type="button" data-seccion="recursos">Recursos</button>
+                    </div>
+                    <div class="panel-seccion" data-panel="temario">
+                        <div class="contenido-seccion"><h2>Temario de Lengua y Comunicación</h2><ul><li>Proceso de comunicación</li><li>Tipos de textos</li><li>Comprensión lectora</li><li>Redacción y ortografía</li><li>Exposición oral y argumentación</li></ul></div>
+                    </div>
+                    <div id="quiz-lengua" style="display:none; margin-top:20px;">
+                        <h3>Ahora responde el quiz</h3>
+                        <iframe src="https://view.genially.com/6adecb2866a818005e2a6a72" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="panel-seccion" data-panel="tareas" hidden>
+                        <div class="progreso-tareas"><p>Progreso: <strong id="porcentaje-lengua">0%</strong></p><div class="barra-progreso"><div class="progreso" id="barra-lengua"></div></div></div>
+                        <div class="lista-tareas" id="lista-lengua"></div>
+                        <button class="borrar-progreso" type="button" data-borrar="lengua">Desmarcar todas las tareas</button>
+                    </div>
+                    <div class="panel-seccion" data-panel="recursos" hidden>
+                        <div class="contenido-seccion"><h2>Recursos de Lengua y Comunicación</h2><ul><li>Lecturas y antologías</li><li>Diccionario</li><li>Apuntes de gramática y ortografía</li><li>Guías de comprensión lectora</li></ul></div>
+                    </div>
+                    <div class="contenido-seccion">
+                        <h3>📊 informacion complementaria de recursos</h3>
+                        <iframe src="https://view.genially.com/6ae1807a69b5988d20a71777" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div id="presentacion-lengua" style="display:none; margin-top: 20px">
+                        <h3>Puedes usar esto para ver la informacion correspondiente al temario</h3>
+                        <iframe src="LINK-AQUI" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const tareasPorMateria = {
+            quimica: [
+                ["Hielo, agua o vapor: la hidrosfera", "Realiza un mapa conceptual sobre el tema designado."],
+                ["Cocinando el clima: la receta de la Atmosfera", "Realiza un dibujo de una botella dentro de un recipiente con agua caliente y despues con hielos."],
+                ["Cuadro comparativo vamonos de vacaciones", "Realiza un cuadro comparativo sobre los biomas terrestres."],
+                ["Redes de poder:de la fotosintesis al depredador alfa", "Realizauna linea donde pongas la cadena alimenticia de la vida."],
+                ["Diezmo energetico o por que el leon siempre tiene hambre", "Realiza una piramide trofica de como se pierdela energia en los diferentes niveles."]
+            ],
+            matematicas: [
+                ["Ecuaciones lineales de primer grado ", "Realiza un ejercicio de el tema designado."],
+                ["Practicar expresiones algebraicas", "Simplificar cinco expresiones."],
+                ["Resolver ecuaciones", "Resolver cinco ecuaciones de primer grado."],
+                ["Practicar sistemas de ecuaciones", "Resolver los ejercicios asignados."],
+                ["Graficar funciones", "Realizar las gráficas solicitadas en clase."]
+            ],
+            humanidades: [
+                ["Cuerpo de la filosofia", "realiza los 5 conseptos del tema"],
+                ["Ontodologia ", "Responder las siguientes 5 preguntas."],
+                ["Semafaro filosofico", "realizar un semaforo filosofico, en el foco verde poner lo siguiente, algo que considero que conozco es,amarillo algo sobre lo que tengo dudas, rojo algo que considero que quizas nunca podamos conocer."],
+                ["Cuadro comparativo etica y moral", "realizar un cuadro comparativo de la etica y moral, donde lleve definicion,raiz etinologia, caracteristicas, ."],
+                ["ficha etica ", "realiza la si guiente ficha tecnica respondiendo las siguientes preguntas. "]
+            ],
+            lengua: [
+                ["Identificar elementos de comunicación", "Escribir un ejemplo de emisor, receptor, mensaje y canal."],
+                ["Leer un texto", "Redactar un resumen de la lectura indicada."],
+                ["Practicar ortografía", "Corregir los errores del ejercicio asignado."],
+                ["Escribir un texto", "Redactar un texto breve con introducción, desarrollo y conclusión."],
+                ["Preparar una exposición", "Organizar las ideas principales de un tema."]
+            ]
+        };
+
+        const nombresMateria = {
+            quimica: "Química",
+            matematicas: "Matemáticas",
+            humanidades: "Humanidades",
+            lengua: "Lengua y Comunicación"
+        };
+
+        function leerProgreso(materia) {
+            try {
+                return JSON.parse(localStorage.getItem("tareas_" + materia)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        const progreso = {};
+        Object.keys(tareasPorMateria).forEach(materia => {
+            progreso[materia] = leerProgreso(materia);
+            const lista = document.getElementById("lista-" + materia);
+            tareasPorMateria[materia].forEach((tarea, indice) => {
+                const articulo = document.createElement("article");
+                articulo.className = "tarea";
+                articulo.dataset.indice = indice;
+                const texto = document.createElement("div");
+                const titulo = document.createElement("h3");
+                titulo.textContent = tarea[0];
+                const descripcion = document.createElement("p");
+                descripcion.textContent = tarea[1];
+                const archivo = document.createElement("input");
+                archivo.type = "file";
+                archivo.className = "archivo-tarea";
+                archivo.accept = ".pdf,.doc,.docx,.jpg,.jpeg,.png";
+                archivo.addEventListener("change", () => actualizarProgreso(materia));
+                texto.append(titulo, descripcion, archivo);
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.addEventListener("click", () => cambiarTarea(materia, indice));
+                articulo.append(texto, boton);
+                lista.appendChild(articulo);
+            });
+            actualizarProgreso(materia);
+        });
+
+        function cambiarTarea(materia, indice) {
+            if (progreso[materia].includes(indice)) {
+                progreso[materia] = progreso[materia].filter(n => n !== indice);
+            } else {
+                progreso[materia].push(indice);
+            }
+            localStorage.setItem("tareas_" + materia, JSON.stringify(progreso[materia]));
+            actualizarProgreso(materia);
+        }
+
+        function actualizarProgreso(materia) {
+            const total = tareasPorMateria[materia].length;
+            const porcentaje = Math.round((progreso[materia].length / total) * 100);
+            document.getElementById("porcentaje-" + materia).textContent = porcentaje + "%";
+            document.getElementById("barra-" + materia).style.width = porcentaje + "%";
+            document.querySelectorAll("#lista-" + materia + " .tarea").forEach((tarjeta, indice) => {
+                const completada = progreso[materia].includes(indice);
+                tarjeta.classList.toggle("completada", completada);
+                const boton = tarjeta.querySelector("button");
+                boton.textContent = completada ? "↩ Desmarcar" : "Completar";
+                boton.classList.toggle("terminada", completada);
+                const archivo = tarjeta.querySelector(".archivo-tarea");
+                boton.disabled = !completada && archivo.files.length === 0;
+                const quiz = document.getElementById("quiz-" + materia);
+                if (quiz) quiz.style.display = porcentaje === 100 ? "block" : "none";
+            });
+        }
+
+        document.querySelectorAll("[data-borrar]").forEach(boton => {
+            boton.addEventListener("click", () => {
+                const materia = boton.dataset.borrar;
+                progreso[materia] = [];
+                localStorage.setItem("tareas_" + materia, JSON.stringify(progreso[materia]));
+                actualizarProgreso(materia);
+            });
+        });
+
+        document.querySelectorAll("[data-materia]").forEach(boton => {
+            boton.addEventListener("click", () => {
+                document.querySelectorAll("[data-materia]").forEach(b => b.classList.toggle("activo", b === boton));
+                document.querySelectorAll(".seccion-materia").forEach(seccion => seccion.classList.toggle("activa", seccion.id === boton.dataset.materia));
+            });
+        });
+
+        document.querySelectorAll(".seccion-materia").forEach(materia => {
+            materia.querySelectorAll("[data-seccion]").forEach(boton => {
+                boton.addEventListener("click", () => {
+                    const nombreSeccion = boton.dataset.seccion;
+                    materia.querySelectorAll("[data-seccion]").forEach(b => b.classList.toggle("activo", b === boton));
+                    materia.querySelectorAll("[data-panel]").forEach(panel => {
+                        panel.hidden = panel.dataset.panel !== nombreSeccion;
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html

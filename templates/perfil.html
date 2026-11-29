@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/menu.js"></script>
+    <script src="../static/motivacion.js" defer></script>
+    <title>Mi Perfil - Crece y Domina</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Crece Y Domina</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="index.html"> Inicio</a>
+                    🏠 &nbsp;
+                </li>
+
+                <li>
+                    <a href="materias.html">Materias </a>
+                    📚 &nbsp; 
+                </li>
+      
+                <li>
+                    <a href="calificaciones.html">Calificaciones </a>
+                    📊 &nbsp;
+                </li>
+                    
+                <li>
+                    <a href="tareas.html">Tareas </a>
+                    📝 &nbsp; 
+                </li>
+                   
+                <li class="active">
+                    <a href="perfil.html">Perfil </a>
+                    👤 &nbsp; 
+                </li>
+
+                <li>
+                   <a href="dibujo.html">Dibujo </a>
+                   🎨 &nbsp; 
+                </li>
+
+                <li>
+                   <a href="galeria.html">Galería </a>
+                   🖼️ &nbsp;
+                </li>
+
+                <li>
+                   <a href="/logout">Cerrar sesión </a>
+                   🚪 &nbsp;
+                </li>
+
+            </ul>
+
+        </aside>
+        
+        <main class="contenido-principal">
+
+            <h1>Mi perfil</h1>
+            <p>Aquí puedes consultar tus materias y el progreso de tus tareas.</p>
+
+            <section class="datos-alumno">
+                <h2>👤 Datos del estudiante</h2>
+                <p><strong>Nombre:</strong> {{ nombre }}</p>
+                <p><strong>Número de control:</strong> {{ id_alumno }}</p>
+                <p><strong>Edad:</strong> {{ edad }}</p>
+                <p><strong>Correo:</strong> {{ correo }}</p>
+                <p><strong>Grupo:</strong> {{ grupo }}</p>
+            </section>
+
+            <h2>📚 Progreso por materia</h2>
+
+            <section class="materias-perfil">
+
+                <article class="subject-card">
+                    <h2>Matemáticas</h2>
+                    <p>Progreso de tareas: <span id="porcentaje-matematicas">0%</span></p>
+                    <div class="barra-progreso">
+                        <div class="progreso" id="barra-matematicas" style="width: 0%;"></div>
+                    </div>
+                </article>
+
+                <article class="subject-card">
+                    <h2>Lengua y Comunicación</h2>
+                    <p>Progreso de tareas: <span id="porcentaje-lengua">0%</span></p>
+                    <div class="barra-progreso">
+                        <div class="progreso" id="barra-lengua" style="width: 0%;"></div>
+                    </div>
+                </article>
+
+                <article class="subject-card">
+                    <h2>Humanidades</h2>
+                    <p>Progreso de tareas: <span id="porcentaje-humanidades">0%</span></p>
+                    <div class="barra-progreso">
+                        <div class="progreso" id="barra-humanidades" style="width: 0%;"></div>
+                    </div>
+                </article>
+
+                <article class="subject-card">
+                    <h2>Química</h2>
+                    <p>Progreso de tareas: <span id="porcentaje-quimica">0%</span></p>
+                    <div class="barra-progreso">
+                        <div class="progreso" id="barra-quimica" style="width: 0%;"></div>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="progreso-general">
+                <h2>📊 Progreso general de tareas</h2>
+                <p>Tareas completadas: <span id="general-completadas">0</span> de <span id="general-total">0</span></p>
+                <p>Progreso total: <span id="general-porcentaje">0%</span></p>
+
+                <div class="barra-progreso">
+                    <div class="progreso" id="barra-general" style="width: 0%;"></div>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        const materias = {
+            quimica: 5,
+            matematicas: 5,
+            humanidades: 5,
+            lengua: 5
+        };
+
+        function leerProgreso(materia) {
+            try {
+                return JSON.parse(localStorage.getItem("tareas_" + materia)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function actualizarPerfil() {
+            let totalCompletadas = 0;
+            let totalTareas = 0;
+
+            Object.entries(materias).forEach(([materia, total]) => {
+                const completadas = leerProgreso(materia).length;
+                const porcentaje = Math.round((completadas / total) * 100);
+
+                document.getElementById("porcentaje-" + materia).textContent = porcentaje + "%";
+                document.getElementById("barra-" + materia).style.width = porcentaje + "%";
+
+                totalCompletadas += completadas;
+                totalTareas += total;
+            });
+
+            const porcentajeGeneral = totalTareas
+                ? Math.round((totalCompletadas / totalTareas) * 100)
+                : 0;
+
+            document.getElementById("general-completadas").textContent = totalCompletadas;
+            document.getElementById("general-total").textContent = totalTareas;
+            document.getElementById("general-porcentaje").textContent = porcentajeGeneral + "%";
+            document.getElementById("barra-general").style.width = porcentajeGeneral + "%";
+        }
+
+        actualizarPerfil();
+
+        // Solo se actualiza
+        window.addEventListener("storage", actualizarPerfil);
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/motivacion.js" defer></script>
+    <title>Mi hoja para dibujar · Crece y Domina</title>
+
+    <style>
+        /* Quita el fondo de imagen solo en esta página */
+        body {
+            margin: 0;
+            background: #f4f6ff !important;
+            background-image: none !important;
+        }
+
+        /* Menú lateral a la izquierda, contenido a la derecha */
+        .contenedor-dibujo {
+            display: flex;
+            align-items: stretch;
+            min-height: 100vh;
+        }
+        .contenedor-dibujo .sidebar {
+            flex-shrink: 0;
+            align-self: stretch;
+        }
+        .contenedor-dibujo .dibujo {
+            flex: 1;
+            min-width: 0;
+            background: #f4f6ff;
+        }
+
+        .dibujo {
+            text-align: left;
+            padding: 24px 28px;
+        }
+        .dibujo h1 {
+            margin: 0 0 4px;
+            color: #1e1b4b;
+            font-size: 28px;
+        }
+        .dibujo .subtitulo {
+            margin: 0 0 18px;
+            color: #1e1b4b;
+            font-weight: bold;
+        }
+
+        .dibujo .herramientas {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .dibujo .herramientas label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            color: #1e1b4b;
+        }
+
+        .dibujo .herramientas button {
+            display: inline-block;
+            width: auto;
+            margin: 0;
+            padding: 8px 14px;
+            background: white;
+            color: #222;
+            border: 1px solid #c9ccdf;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .dibujo .herramientas button:hover {
+            background: #e8eaff;
+            color: #222;
+        }
+        .dibujo .herramientas button.activo {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .dibujo .herramientas input[type="color"] {
+            width: 50px;
+            height: 36px;
+            padding: 2px;
+            border: 1px solid #c9ccdf;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .dibujo .herramientas input[type="range"] {
+            width: 120px;
+            padding: 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dibujo .hoja {
+            display: flex;
+            justify-content: flex-start;
+        }
+        .dibujo canvas {
+            background: white;
+            border: 2px solid #c9ccdf;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 1200 / 700;
+            height: auto;
+            touch-action: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-dibujo">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Crece Y Domina</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="index.html"> Inicio</a>
+                    🏠 &nbsp;
+                </li>
+
+                <li>
+                    <a href="materias.html">Materias </a>
+                    📚 &nbsp;
+                </li>
+
+                <li>
+                    <a href="calificaciones.html">Calificaciones </a>
+                    📊 &nbsp;
+                </li>
+
+                <li>
+                    <a href="tareas.html">Tareas </a>
+                    📝 &nbsp;
+                </li>
+
+                <li>
+                    <a href="perfil.html">Perfil </a>
+                    👤 &nbsp;
+                </li>
+
+                <li class="active">
+                    <a href="dibujo.html">Dibujo </a>
+                    🎨 &nbsp;
+                </li>
+                
+                <li>
+                   <a href="galeria.html">Galería </a>
+                   🖼️ &nbsp;
+                </li>
+
+                <li>
+                   <a href="/logout">Cerrar sesión </a>
+                   🚪 &nbsp;
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <main class="dibujo">
+
+            <h1>🎨 Mi hoja para dibujar</h1>
+            <p class="subtitulo">Aquí puedes dibujar y guardar tus ideas.</p>
+
+            <div class="herramientas">
+                <label>
+                    Color:
+                    <input type="color" id="color" value="#000000">
+                </label>
+                <label>
+                    Grosor:
+                    <input type="range" id="grosor" min="1" max="40" value="5">
+                </label>
+                <button id="lapiz" class="activo">✏️ Lápiz</button>
+                <button id="borrador">🧽 Borrador</button>
+                <button id="limpiar">🗑️ Limpiar</button>
+                <button id="guardar">💾 Guardar</button>
+                <button id="volver">🏠 Volver al inicio</button>
+                <button id="galeria">🖼️ Subir a la galería</button>
+            </div>
+
+            <div class="hoja">
+                <canvas id="canvas"></canvas>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const color = document.getElementById("color");
+        const grosor = document.getElementById("grosor");
+        const btnLapiz = document.getElementById("lapiz");
+        const btnBorrador = document.getElementById("borrador");
+
+        let dibujando = false;
+        let borrando = false;
+
+        canvas.width = 1200;
+        canvas.height = 700;
+
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        function usarLapiz() {
+            borrando = false;
+            btnLapiz.classList.add("activo");
+            btnBorrador.classList.remove("activo");
+        }
+
+        function usarBorrador() {
+            borrando = true;
+            btnBorrador.classList.add("activo");
+            btnLapiz.classList.remove("activo");
+        }
+
+        function obtenerPosicion(e) {
+            const rect = canvas.getBoundingClientRect();
+            const escalaX = canvas.width / rect.width;
+            const escalaY = canvas.height / rect.height;
+            return {
+                x: (e.clientX - rect.left) * escalaX,
+                y: (e.clientY - rect.top) * escalaY
+            };
+        }
+
+        canvas.addEventListener("pointerdown", function(e) {
+            dibujando = true;
+            canvas.setPointerCapture(e.pointerId);
+            const posicion = obtenerPosicion(e);
+            ctx.lineWidth = grosor.value;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.strokeStyle = borrando ? "white" : color.value;
+            ctx.beginPath();
+            ctx.moveTo(posicion.x, posicion.y);
+            // Punto al hacer solo un clic
+            ctx.lineTo(posicion.x, posicion.y);
+            ctx.stroke();
+        });
+
+        canvas.addEventListener("pointermove", function(e) {
+            if (!dibujando) return;
+            const posicion = obtenerPosicion(e);
+            ctx.lineWidth = grosor.value;
+            ctx.strokeStyle = borrando ? "white" : color.value;
+            ctx.lineTo(posicion.x, posicion.y);
+            ctx.stroke();
+        });
+
+        canvas.addEventListener("pointerup", function() {
+            dibujando = false;
+            ctx.closePath();
+        });
+
+        canvas.addEventListener("pointerleave", function() {
+            dibujando = false;
+        });
+
+        // Herramientas
+        btnLapiz.addEventListener("click", usarLapiz);
+        btnBorrador.addEventListener("click", usarBorrador);
+        color.addEventListener("input", usarLapiz);
+
+        // Limpiar hoja
+        document.getElementById("limpiar").addEventListener("click", function() {
+            if (confirm("¿Quieres borrar todo el dibujo?")) {
+                ctx.fillStyle = "white";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+        });
+
+        // Guardar dibujo
+        document.getElementById("guardar").addEventListener("click", function() {
+            const enlace = document.createElement("a");
+            enlace.download = "mi-dibujo.png";
+            enlace.href = canvas.toDataURL("image/png");
+            enlace.click();
+        });
+
+        // Subir a la galería
+        document.getElementById("galeria").addEventListener("click", function() {
+            const autor = prompt("¿Con qué nombre publicas tu dibujo?");
+            if (!autor) return;
+            const titulo = prompt("Título del dibujo (opcional):") || "";
+            canvas.toBlob(async function(blob) {
+                const datos = new FormData();
+                datos.append("imagen", blob, "dibujo.png");
+                datos.append("autor", autor);
+                datos.append("titulo", titulo);
+                datos.append("tipo", "dibujo");
+                try {
+                    const r = await fetch("/api/galeria", { method: "POST", body: datos });
+                    alert(r.ok ? "¡Tu dibujo ya está en la galería! 🎉" : "No se pudo subir el dibujo.");
+                } catch (e) {
+                    alert("No se pudo conectar con el servidor.");
+                }
+            }, "image/png");
+        });
+
+        // Volver al inicio
+        document.getElementById("volver").addEventListener("click", function() {
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/menu.js"></script>
+    <script src="../static/motivacion.js" defer></script>
+    <title>Mis Calificaciones - Crece y Domina</title>
+
+</head>
+
+<body>
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Crece Y Domina</span>
+            </div>
+
+            <ul class="menu">
+
+                <li>
+                    <a href="index.html"> Inicio</a>
+                    🏠 &nbsp;
+                </li>
+
+                <li>
+                    <a href="materias.html">Materias </a>
+                    📚 &nbsp;
+                </li>
+
+                <li class="active">
+                    <a href="calificaciones.html">Calificaciones </a>
+                    📊 &nbsp;
+                </li>
+
+                <li>
+                    <a href="tareas.html">Tareas </a>
+                    📝 &nbsp;
+                </li>
+
+                <li>
+                    <a href="perfil.html">Perfil </a>
+                    👤 &nbsp;
+                </li>
+
+                <li>
+                    <a href="dibujo.html">Dibujo </a>
+                    🎨 &nbsp;
+                </li>
+
+                <li>
+                    <a href="galeria.html">Galería </a>
+                    🖼️ &nbsp;
+                </li>
+
+                <li>
+                   <a href="/logout">Cerrar sesión </a>
+                   🚪 &nbsp;
+                </li>
+
+            </ul>
+        </aside>
+
+        <main class="contenido-calificaciones">
+            <header class="encabezado-calificaciones">
+                <h1>Mis calificaciones</h1>
+                <p>Aquí puedes ver el progreso de cada una de tus materias.</p>
+            </header>
+
+            <section class="tarjetas-calificaciones">
+
+                <article class="tarjeta-calificacion">
+                    <h1>🧪 Química</h1>
+                    <p>Actividades completadas</p>
+                    <div class="detalle-progreso">
+                        <span id="detalle-quimica">0 de 5 tareas completadas</span>
+                        <span class="porcentaje-calificacion" id="porcentaje-quimica">0%</span>
+                    </div>
+                    <div class="barra-calificacion">
+                        <div class="relleno-calificacion azul" id="barra-quimica"></div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-calificacion">
+                    <h1>📐 Matemáticas</h1>
+                    <p>Actividades completadas</p>
+                    <div class="detalle-progreso">
+                        <span id="detalle-matematicas">0 de 5 tareas completadas</span>
+                        <span class="porcentaje-calificacion" id="porcentaje-matematicas">0%</span>
+                    </div>
+                    <div class="barra-calificacion">
+                        <div class="relleno-calificacion verde" id="barra-matematicas"></div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-calificacion">
+                    <h1>📚 Humanidades</h1>
+                    <p>Actividades completadas</p>
+                    <div class="detalle-progreso">
+                        <span id="detalle-humanidades">0 de 5 tareas completadas</span>
+                        <span class="porcentaje-calificacion" id="porcentaje-humanidades">0%</span>
+                    </div>
+                    <div class="barra-calificacion">
+                        <div class="relleno-calificacion morado" id="barra-humanidades"></div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-calificacion">
+                    <h1>✍️ Lengua y Comunicación</h1>
+                    <p>Actividades completadas</p>
+                    <div class="detalle-progreso">
+                        <span id="detalle-lengua">0 de 5 tareas completadas</span>
+                        <span class="porcentaje-calificacion" id="porcentaje-lengua">0%</span>
+                    </div>
+                    <div class="barra-calificacion">
+                        <div class="relleno-calificacion rosa" id="barra-lengua"></div>
+                    </div>
+                </article>
+
+            </section>
+
+            <p class="texto-final">
+                El progreso se calcula según las tareas marcadas como completadas.
+            </p>
+        </main>
+    </div>
+
+    <script>
+        const materias = {
+            quimica: 5,
+            matematicas: 5,
+            humanidades: 5,
+            lengua: 5
+        };
+
+        function actualizarCalificaciones() {
+            Object.entries(materias).forEach(([materia, total]) => {
+                let tareasCompletadas = [];
+
+                try {
+                    tareasCompletadas = JSON.parse(
+                        localStorage.getItem("tareas_" + materia)
+                    ) || [];
+                } catch (error) {
+                    tareasCompletadas = [];
+                }
+
+                const cantidad = tareasCompletadas.length;
+                const porcentaje = Math.round((cantidad / total) * 100);
+
+                document.getElementById(
+                    "detalle-" + materia
+                ).textContent = cantidad + " de " + total + " tareas completadas";
+
+                document.getElementById(
+                    "porcentaje-" + materia
+                ).textContent = porcentaje + "%";
+
+                document.getElementById(
+                    "barra-" + materia
+                ).style.width = porcentaje + "%";
+            });
+        }
+
+        actualizarCalificaciones();
+
+        window.addEventListener("storage", actualizarCalificaciones);
+    </script>
+</body>
+</html>
