@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, redirect, url_for, jsonify
+from flask import Flask, render_template, request, session, redirect, url_for, jsonify, Response
 from werkzeug.security import generate_password_hash, check_password_hash
 from openpyxl import Workbook, load_workbook
 from datetime import datetime
@@ -417,6 +417,34 @@ def perfil():
         total_tareas=total_tareas,
         tareas_completadas=tareas_completadas,
         progreso_general=progreso_general
+    )
+
+@app.route("/sitemap.xml")
+def sitemap():
+    base_url = request.url_root.rstrip("/")
+
+    paginas = [
+        f"{base_url}/",
+        f"{base_url}/galeria.html",
+        f"{base_url}/materias",
+        f"{base_url}/tareas",
+        f"{base_url}/calificaciones",
+        f"{base_url}/dibujo.html",
+    ]
+
+    contenido = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    ]
+
+    for pagina in paginas:
+        contenido.append(f"<url><loc>{pagina}</loc></url>")
+
+    contenido.append("</urlset>")
+
+    return Response(
+        "\n".join(contenido),
+        mimetype="application/xml"
     )
 
 
