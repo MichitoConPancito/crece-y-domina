@@ -421,16 +421,17 @@ def perfil():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    base_url = request.url_root.rstrip("/")
+    base_url = "https://creceydomina.pythonanywhere.com"
 
     paginas = [
         f"{base_url}/",
+        f"{base_url}/inicio",
         f"{base_url}/galeria.html",
         f"{base_url}/materias",
         f"{base_url}/tareas",
         f"{base_url}/calificaciones",
         f"{base_url}/dibujo.html",
-    ]
+]
 
     contenido = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -447,6 +448,20 @@ def sitemap():
         mimetype="application/xml"
     )
 
+@app.route("/robots.txt")
+def robots():
+    texto = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /perfil\n"
+        "Disallow: /login\n"
+        "Disallow: /logout\n"
+        "Disallow: /registrar\n"
+        "Disallow: /api/\n"
+        "\n"
+        "Sitemap: https://creceydomina.pythonanywhere.com/sitemap.xml\n"
+    )
+    return Response(texto, mimetype="text/plain")
 
 if __name__ == "__main__":
     app.run(debug=True)
